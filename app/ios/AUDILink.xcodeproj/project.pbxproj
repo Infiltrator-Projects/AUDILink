@@ -335,7 +335,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.2.31;
+				MARKETING_VERSION = 0.2.32;
 				AUDILINK_SOURCE_REVISION = unavailable;
 				LINK_SOURCE_REVISION = unavailable;
 				ONLY_ACTIVE_ARCH = YES;
@@ -381,7 +381,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.2.31;
+				MARKETING_VERSION = 0.2.32;
 				AUDILINK_SOURCE_REVISION = unavailable;
 				LINK_SOURCE_REVISION = unavailable;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.github.InfiltratorProjects.AUDILINK";

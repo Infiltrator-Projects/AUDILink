@@ -59,7 +59,7 @@ jobs:
           git submodule foreach --recursive 'mkdir -p "$ARCHIVE_ROOT/$displaypath"; git archive HEAD | tar -x -C "$ARCHIVE_ROOT/$displaypath"'
           (cd "$source_root" && zip -qry "$out/AUDILink-$version-source.zip" "AUDILink-$version")
           unzip -tq "$out/AUDILink-$version-source.zip"
-          
+
           printf '%s\n' "$GITHUB_SHA" > "$out/SOURCE_COMMIT-core"
           (cd "$out" && sha256sum AUDILink-* > SHA256SUMS-core)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -219,7 +219,7 @@ jobs:
           test "$(dpkg-deb -f "${packages[0]}" Package)" = audilink
           test "$(dpkg-deb -f "${packages[0]}" Version)" = "$version"
           install -m 0644 "${packages[0]}" "$out/AUDILink-$version-linux-amd64.deb"
-          
+
           printf '%s\n' "$GITHUB_SHA" > "$out/SOURCE_COMMIT-linux"
           (cd "$out" && sha256sum AUDILink-* > SHA256SUMS-linux)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -231,7 +231,7 @@ jobs:
 
   windows-gui:
     name: Windows Discover GUI
-    runs-on: windows-2022
+    runs-on: [self-hosted, Windows, X64, leviathan]
     timeout-minutes: 20
     defaults:
       run:
