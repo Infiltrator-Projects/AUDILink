@@ -231,7 +231,7 @@ jobs:
 
   windows-gui:
     name: Windows Discover GUI
-    runs-on: [self-hosted, Windows, X64, leviathan]
+    runs-on: windows-2022
     timeout-minutes: 20
     defaults:
       run:
@@ -244,7 +244,7 @@ jobs:
           submodules: recursive
       - name: Configure
         shell: powershell
-        run: cmake -S . -B build-win32 -A Win32 -DAUDILINK_BUILD_WINDOWS_DISCOVER=ON -DBUILD_TESTING=OFF
+        run: cmake -S . -B build-win32 -G "Visual Studio 17 2022" -A Win32 -DAUDILINK_BUILD_WINDOWS_DISCOVER=ON -DBUILD_TESTING=OFF
       - name: Build
         shell: powershell
         run: cmake --build build-win32 --config Release --target audilink-discover --parallel
